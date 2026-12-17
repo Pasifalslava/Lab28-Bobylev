@@ -1,4 +1,14 @@
-﻿int[] numbers = { 7, -2, 5, 7, 0, -2, 9 };
+﻿int count = ReadIntInRange("Количество элементов (0–20): ", 0, 20);
+int[] numbers = new int[count];
+
+for (int i = 0; i < numbers.Length; i++)
+{
+    numbers[i] = ReadIntInRange($"Элемент {i}: ", -100, 100);
+}
+
+int target = ReadIntInRange("Какое число найти: ", -100, 100);
+
+int originalIndex = LinearSearch(numbers, target);
 
 int[] bubbleSorted = CopyArray(numbers);
 BubbleSort(bubbleSorted);
@@ -6,11 +16,47 @@ BubbleSort(bubbleSorted);
 int[] selectionSorted = CopyArray(numbers);
 SelectionSort(selectionSorted);
 
+int sortedLinearIndex = LinearSearch(bubbleSorted, target);
+int sortedBinaryIndex = BinarySearchFirst(bubbleSorted, target);
+
+Console.WriteLine("\n>>> Поиск и сортировка <<<\n");
 Console.WriteLine($"Исходный массив: [{string.Join(" ", numbers)}]");
 Console.WriteLine($"Пузырьковая сортировка: [{string.Join(" ", bubbleSorted)}]");
 Console.WriteLine($"Сортировка выбором: [{string.Join(" ", selectionSorted)}]");
-Console.WriteLine($"Линейный поиск (7): {LinearSearch(numbers, 7)}");
-Console.WriteLine($"Двоичный поиск (7): {BinarySearchFirst(bubbleSorted, 7)}");
+Console.WriteLine($"Исходный массив после сортировок: [{string.Join(" ", numbers)}]");
+Console.WriteLine();
+
+PrintSearchResult("Линейный поиск в исходном массиве", originalIndex);
+PrintSearchResult("Линейный поиск в отсортированном массиве", sortedLinearIndex);
+PrintSearchResult("Двоичный поиск в отсортированном массиве", sortedBinaryIndex);
+
+int ReadIntInRange(string prompt, int min, int max)
+{
+    while (true)
+    {
+        Console.Write(prompt);
+        string input = Console.ReadLine() ?? "";
+
+        if (int.TryParse(input, out int value) && value >= min && value <= max)
+        {
+            return value;
+        }
+
+        Console.WriteLine($"Введите целое число от {min} до {max}");
+    }
+}
+
+void PrintSearchResult(string title, int index)
+{
+    if (index == -1)
+    {
+        Console.WriteLine($"{title}: значение не найдено");
+    }
+    else
+    {
+        Console.WriteLine($"{title}: первый индекс {index}");
+    }
+}
 
 int[] CopyArray(int[] numbers)
 {
@@ -108,4 +154,3 @@ void SelectionSort(int[] numbers)
         numbers[minIndex] = temp;
     }
 }
-
